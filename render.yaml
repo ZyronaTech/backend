@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: fixproof-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - { key: DATABASE_URL, sync: false }
+      - { key: CLOUDINARY_URL, sync: false }
+      - { key: FRONTEND_ORIGIN, sync: false }
+      - { key: GEMINI_API_KEY, sync: false }
+      - { key: GEMINI_MODEL, sync: false }
+      - { key: ADMIN_MOBILE, sync: false }
+      - { key: ADMIN_EMAIL, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
